@@ -1,0 +1,101 @@
+ * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .carousel-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel {
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .review-box {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 8px;
+            flex: 1;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .review-box h3 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .review-box .rating {
+            margin-bottom: 10px;
+            color: #f39c12;
+        }
+
+        .review-box p {
+            flex-grow: 1;
+            color: #555;
+        }
+
+        .carousel-controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .carousel-controls button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .carousel-controls button:hover {
+            background: #0056b3;
+        }
+
+        .carousel-controls button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Mobile View: 2 reviews, stacked vertically */
+        @media (max-width: 768px) {
+            .carousel {
+                flex-direction: column;
+            }
+            .review-box {
+                width: calc(100% - 20px);
+            }
+        }
+
+        /* Desktop View: 4 reviews, side by side */
+        @media (min-width: 769px) {
+            .carousel {
+                flex-direction: row;
+                flex-wrap: nowrap;
+            }
+            .review-box {
+                width: calc(25% - 20px);
+            }
+        }
