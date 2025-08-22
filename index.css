@@ -1,101 +1,125 @@
- * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+/* Basic reset to keep things clean */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            padding: 20px;
-            background-color: #f4f4f4;
-        }
+/* Body styling for a clean look */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f4f4f4; /* Light gray background for contrast */
+}
 
-        .carousel-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-            overflow: hidden;
-        }
+/* Main carousel container */
+.carousel-container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    overflow: hidden; /* Hide reviews that go off-screen */
+}
 
-        .carousel {
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.5s ease-in-out;
-        }
+/* Flexbox for the carousel */
+.carousel {
+    display: flex;
+    flex-direction: column; /* Stack reviews vertically on mobile */
+}
 
-        .review-box {
-            background: white;
-            border: 1px solid #ddd;
-            padding: 20px;
-            margin: 10px;
-            border-radius: 8px;
-            flex: 1;
-            min-height: 200px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
+/* Style for each review box */
+.review-box {
+    background: white; /* White background for cards */
+    border: 1px solid #ddd; /* Light border for definition */
+    border-radius: 8px; /* Rounded corners for card look */
+    padding: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+    min-height: 200px; /* Ensure all boxes are same height */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Spread content evenly */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for card effect */
+    transition: transform 0.2s ease; /* Smooth hover animation */
+}
 
-        .review-box h3 {
-            font-size: 1.2em;
-            margin-bottom: 10px;
-            color: #333;
-        }
+/* Hover effect to make cards pop */
+.review-box:hover {
+    transform: translateY(-3px); /* Slight lift on hover */
+}
 
-        .review-box .rating {
-            margin-bottom: 10px;
-            color: #f39c12;
-        }
+/* Reviewer name styling */
+.review-box h3 {
+    font-size: 1.2em;
+    color: #333; /* Dark gray for readability */
+    margin-bottom: 10px;
+}
 
-        .review-box p {
-            flex-grow: 1;
-            color: #555;
-        }
+/* Star rating styling */
+.review-box .rating {
+    color: #f39c12; /* Gold stars for visual appeal */
+    margin-bottom: 10px;
+    font-size: 1em;
+}
 
-        .carousel-controls {
-            text-align: center;
-            margin-top: 20px;
-        }
+/* Review text styling */
+.review-box p {
+    color: #555; /* Gray text for contrast */
+    font-size: 0.9em;
+    flex-grow: 1; /* Let text fill available space */
+}
 
-        .carousel-controls button {
-            padding: 10px 20px;
-            margin: 0 10px;
-            border: none;
-            background: #007bff;
-            color: white;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
+/* Navigation buttons container */
+.carousel-controls {
+    text-align: center;
+    margin-top: 20px;
+}
 
-        .carousel-controls button:hover {
-            background: #0056b3;
-        }
+/* Button styling */
+.carousel-controls button {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-left: 10px;
+    margin-right: 10px;
+    border: none;
+    background-color: #007bff; /* Blue buttons for navigation */
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
 
-        .carousel-controls button:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-        }
+/* Button hover effect */
+.carousel-controls button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
 
-        /* Mobile View: 2 reviews, stacked vertically */
-        @media (max-width: 768px) {
-            .carousel {
-                flex-direction: column;
-            }
-            .review-box {
-                width: calc(100% - 20px);
-            }
-        }
+/* Disabled button styling */
+.carousel-controls button:disabled {
+    background-color: #ccc; /* Gray for disabled state */
+    cursor: not-allowed;
+}
 
-        /* Desktop View: 4 reviews, side by side */
-        @media (min-width: 769px) {
-            .carousel {
-                flex-direction: row;
-                flex-wrap: nowrap;
-            }
-            .review-box {
-                width: calc(25% - 20px);
-            }
-        }
+/* Mobile view: 2 reviews stacked vertically */
+@media (max-width: 768px) {
+    .carousel {
+        flex-direction: column;
+    }
+    .review-box {
+        width: calc(100% - 20px); /* Full width minus margins */
+    }
+}
+
+/* Desktop view: 4 reviews side by side */
+@media (min-width: 769px) {
+    .carousel {
+        flex-direction: row;
+    }
+    .review-box {
+        width: calc(25% - 20px); /* 4 cards, minus margins */
+    }
+}
