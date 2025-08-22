@@ -45,6 +45,10 @@ API endpoint looks like this:
 
 //  =>   https://maps.googleapis.com/maps/api/place/details/json?place_id=YOUR_PLACE_ID&fields=reviews&key=YOUR_API_KEY
 
+online preview link  below on netlify 
+
+https://legendary-syrniki-4a6947.netlify.app/
+
 
 Styling
 
